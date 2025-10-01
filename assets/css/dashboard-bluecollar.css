@@ -1,0 +1,215 @@
+/* Blue Collar Dashboard Theme (White, Yellow, Black) */
+:root {
+    --primary-color: #ffffff;   /* White */
+    --secondary-color: #f4b400; /* Yellow */
+    --text-color: #000000;      /* Black */
+    --bg-light: #f9f9f9;
+    --border-color: #e5e5e5;
+}
+
+/* Global */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: var(--secondary-color);
+    color: var(--text-color);
+    padding: 1rem;
+    transition: left 0.3s ease-in-out;
+}
+.sidebar .nav-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.sidebar .nav-header p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+.sidebar .nav-links {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+}
+.sidebar .nav-links li {
+    margin: 0.5rem 0;
+}
+.sidebar .nav-links a {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+.sidebar .nav-links a:hover,
+.sidebar .nav-links a.active {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+.menu-icon {
+    margin-right: 0.5rem;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    background: var(--bg-light);
+}
+
+/* Header */
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+.dashboard-header p {
+    margin-top: 0.5rem;
+    color: #333;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+.stat-card {
+    background: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.stat-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #444;
+}
+.stat-number {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.action-card {
+    background: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.action-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+.action-card h4 {
+    margin: 0.5rem 0;
+    color: var(--secondary-color);
+}
+
+/* Job Cards */
+.content-section {
+    margin-top: 2rem;
+}
+.section-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.section-header p {
+    color: #555;
+    margin-bottom: 1rem;
+}
+.job-card {
+    background: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.job-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+.job-client {
+    font-size: 0.9rem;
+    color: #555;
+}
+.job-budget {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+.job-description {
+    margin: 0.5rem 0;
+    color: #333;
+}
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-apply {
+    background: var(--secondary-color);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.btn-apply:hover {
+    background: #e0a800;
+}
+.job-type {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Responsive Sidebar */
+.sidebar.active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1000;
+}
